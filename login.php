@@ -2,7 +2,7 @@
 require_once('fonctions.php');
 
 if (utilisateur()) {
-    rediriger('index.php');
+    rediriger('./');
 }
 
 $erreur = '';
@@ -25,7 +25,7 @@ if (est_post()) {
             session_regenerate_id(true);
             unset($employe['mot_de_passe_hash'], $employe['actif']);
             $_SESSION['utilisateur'] = $employe;
-            rediriger('index.php');
+            rediriger('./');
         }
     } else {
         $erreur = 'Identifiant ou mot de passe incorrect.';
@@ -37,6 +37,7 @@ if (est_post()) {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <base href="<?= h(base_url()) ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion · Garage Manager</title>
     <link rel="icon" href="img/favicon.ico" sizes="any">

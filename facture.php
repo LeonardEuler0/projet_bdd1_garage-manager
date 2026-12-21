@@ -5,7 +5,7 @@ exiger_droit('facturation');
 $id = (int)($_GET['id'] ?? 0);
 $f = une_ligne($conn, 'SELECT s.*, o.*, c.adresse AS client_adresse FROM v_situation_facture s JOIN v_ordre o ON o.id_ordre = s.id_ordre
                        JOIN client c ON c.id_client = o.id_client WHERE s.id_facture = ?', [$id]);
-if (!$f) { flash('erreur', 'Facture introuvable.'); rediriger('factures.php'); }
+if (!$f) { flash('erreur', 'Facture introuvable.'); rediriger('factures'); }
 
 $lignes = toutes_lignes($conn, "SELECT p.libelle_prestation AS libelle, SUM(r.heures_passees) AS quantite, 'h' AS unite, SUM(r.prix_applique) AS total
         FROM realiser r JOIN prestation p ON p.id_prestation = r.id_prestation WHERE r.id_ordre = ? GROUP BY p.id_prestation, p.libelle_prestation", [$f['id_ordre']]);
@@ -15,7 +15,7 @@ $paiements = toutes_lignes($conn, 'SELECT * FROM paiement WHERE id_ordre = ? ORD
 
 $titre = 'Facture ' . $f['numero_facture'];
 $page_active = 'factures';
-$sur_titre = '<a href="factures.php">Factures</a> · <a href="ordre.php?id=' . $f['id_ordre'] . '">' . num_ordre($f['id_ordre']) . '</a>';
+$sur_titre = '<a href="factures">Factures</a> · <a href="ordre/' . $f['id_ordre'] . '">' . num_ordre($f['id_ordre']) . '</a>';
 $actions = '<button class="btn sec" type="button" onclick="window.print()">Imprimer</button>';
 require('entete.php');
 ?>

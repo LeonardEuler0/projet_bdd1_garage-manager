@@ -19,7 +19,7 @@ $sur_titre = 'Encaissements de ' . h($mois) . ' · ' . fcfa($total);
 require('entete.php');
 ?>
 <div class="filtres">
-    <?php foreach ($liste_mois as $m): ?><a href="?mois=<?= $m ?>" class="<?= $m === $mois ? 'actif' : '' ?>"><?= $m ?></a><?php endforeach; ?>
+    <?php foreach ($liste_mois as $m): ?><a href="<?= page_courante() ?>?mois=<?= $m ?>" class="<?= $m === $mois ? 'actif' : '' ?>"><?= $m ?></a><?php endforeach; ?>
 </div>
 <section class="grille">
     <div class="carte">
@@ -30,7 +30,7 @@ require('entete.php');
             <?php foreach ($paiements as $p): ?>
                 <tr>
                     <td class="mono"><?= date_fr($p['date_paiement']) ?></td>
-                    <td><a class="mono" href="ordre.php?id=<?= $p['id_ordre'] ?>"><?= num_ordre($p['id_ordre']) ?></a><?php if ($p['numero_facture']): ?><span class="sous mono"><?= h($p['numero_facture']) ?></span><?php endif; ?></td>
+                    <td><a class="mono" href="ordre/<?= $p['id_ordre'] ?>"><?= num_ordre($p['id_ordre']) ?></a><?php if ($p['numero_facture']): ?><span class="sous mono"><?= h($p['numero_facture']) ?></span><?php endif; ?></td>
                     <td><?= h(nom_client($p, 'client_')) ?><span class="sous"><?= h($p['immatriculation']) ?></span></td>
                     <td><?= h(libelle($p['nature'])) ?></td>
                     <td><?= h(libelle($p['mode_paiement'])) ?></td>

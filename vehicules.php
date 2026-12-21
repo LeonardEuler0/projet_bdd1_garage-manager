@@ -37,7 +37,7 @@ require('entete.php');
             <tr>
                 <td><?= plaque($v['immatriculation'], $v['id_vehicule']) ?></td>
                 <td><?= h($v['marque'] . ' ' . $v['nom_modele']) ?><span class="sous"><?= h(libelle($v['carburant'])) ?><?= $v['couleur'] ? ' · ' . h($v['couleur']) : '' ?></span></td>
-                <td><a href="client.php?id=<?= $v['id_client'] ?>"><?= h(nom_client($v)) ?></a></td>
+                <td><a href="client/<?= $v['id_client'] ?>"><?= h(nom_client($v)) ?></a></td>
                 <td class="mono"><?= h($v['annee_mise_en_circulation']) ?></td>
                 <td class="montant"><?= $v['dernier_km'] !== null ? fcfa($v['dernier_km'], false) : '' ?></td>
                 <td class="montant"><?= $v['nb_ordres'] ?></td>

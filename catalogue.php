@@ -17,7 +17,7 @@ if (est_post()) {
             tenter(fn() => requete($conn, 'INSERT INTO modele (marque, nom_modele, carburant) VALUES (?, ?, ?)', [champ('marque'), champ('nom_modele'), champ('carburant')]), 'Modèle ajouté.');
             break;
     }
-    rediriger('catalogue.php');
+    rediriger('catalogue');
 }
 
 $prestations = toutes_lignes($conn, 'SELECT p.*, c.libelle_categorie, (SELECT COUNT(*) FROM realiser r WHERE r.id_prestation = p.id_prestation) AS nb
@@ -47,7 +47,7 @@ require('entete.php');
                     <td class="montant"><?= fcfa($p['tarif_horaire'], false) ?></td>
                     <td class="montant"><?= fcfa($p['duree_standard'] * $p['tarif_horaire'], false) ?></td>
                     <td class="montant"><?= $p['nb'] ?></td>
-                    <td class="droite"><a href="?edit=<?= $p['id_prestation'] ?>">Modifier</a></td>
+                    <td class="droite"><a href="<?= page_courante() ?>?edit=<?= $p['id_prestation'] ?>">Modifier</a></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
@@ -66,7 +66,7 @@ require('entete.php');
                     <div class="champ"><label>Durée (h) *</label><input name="duree_standard" type="number" step="0.25" min="0.25" required class="mono" value="<?= h($edit['duree_standard'] ?? '') ?>"></div>
                     <div class="champ"><label>Tarif horaire *</label><input name="tarif_horaire" type="number" min="1" required class="mono" value="<?= h(isset($edit) ? (int)$edit['tarif_horaire'] : '') ?>"></div>
                 </div>
-                <div class="form-actions"><button class="btn" type="submit">Enregistrer</button><?php if ($edit): ?><a class="btn sec" href="catalogue.php">Annuler</a><?php endif; ?></div>
+                <div class="form-actions"><button class="btn" type="submit">Enregistrer</button><?php if ($edit): ?><a class="btn sec" href="catalogue">Annuler</a><?php endif; ?></div>
             </form>
         </div>
         <div class="carte">

@@ -4,7 +4,7 @@ exiger_droit('clients');
 
 $id = (int)($_GET['id'] ?? 0);
 $client = une_ligne($conn, 'SELECT * FROM client WHERE id_client = ?', [$id]);
-if (!$client) { flash('erreur', 'Client introuvable.'); rediriger('clients.php'); }
+if (!$client) { flash('erreur', 'Client introuvable.'); rediriger('clients'); }
 
 if (est_post()) {
     $action = $_POST['action'] ?? '';
@@ -15,7 +15,7 @@ if (est_post()) {
         tenter(fn() => requete($conn, 'INSERT INTO vehicule (immatriculation, numero_chassis, couleur, annee_mise_en_circulation, id_modele, id_client) VALUES (?, ?, ?, ?, ?, ?)',
             [strtoupper(champ('immatriculation')), champ('numero_chassis'), champ('couleur'), entier('annee'), entier('id_modele'), $id]), 'Véhicule ajouté.');
     }
-    rediriger('client.php?id=' . $id);
+    rediriger('client/' . $id);
 }
 
 $vehicules = toutes_lignes($conn, 'SELECT v.*, m.marque, m.nom_modele, m.carburant,
@@ -32,8 +32,8 @@ foreach (toutes_lignes($conn, 'SELECT * FROM modele ORDER BY marque, nom_modele'
 
 $titre = nom_client($client);
 $page_active = 'clients';
-$sur_titre = '<a href="clients.php">Clients</a> · ' . h(libelle($client['type_client'])) . ' depuis le ' . date_fr($client['date_enregistrement']);
-$actions = '<a class="btn" href="ordre_ajouter.php?client=' . $id . '">+ Ouvrir un ordre</a>';
+$sur_titre = '<a href="clients">Clients</a> · ' . h(libelle($client['type_client'])) . ' depuis le ' . date_fr($client['date_enregistrement']);
+$actions = '<a class="btn" href="ordre_ajouter?client=' . $id . '">+ Ouvrir un ordre</a>';
 require('entete.php');
 ?>
 <section class="kpis">
@@ -85,7 +85,7 @@ require('entete.php');
                 <tbody>
                 <?php foreach ($ordres as $o): ?>
                     <tr>
-                        <td><a class="mono" href="ordre.php?id=<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td>
+                        <td><a class="mono" href="ordre/<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td>
                         <td><?= plaque($o['immatriculation']) ?></td>
                         <td><?= h($o['motif']) ?></td>
                         <td><?= statut($o['statut_ordre']) ?></td>

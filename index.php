@@ -23,8 +23,8 @@ $titre = 'Tableau de bord';
 $page_active = 'index';
 $sur_titre = h($aujourdhui);
 $actions = '';
-if (peut('clients')) $actions .= '<a class="btn sec" href="clients.php?ajout#ajout">Nouveau client</a>';
-if (peut('clients')) $actions .= '<a class="btn" href="ordre_ajouter.php">+ Ouvrir un ordre</a>';
+if (peut('clients')) $actions .= '<a class="btn sec" href="clients?ajout#ajout">Nouveau client</a>';
+if (peut('clients')) $actions .= '<a class="btn" href="ordre_ajouter">+ Ouvrir un ordre</a>';
 require('entete.php');
 ?>
 <section class="kpis">
@@ -39,14 +39,14 @@ require('entete.php');
 
 <section class="grille">
     <div class="carte">
-        <div class="c-tete"><h2>Ordres de réparation ouverts</h2><a href="ordres.php">Tout voir</a></div>
+        <div class="c-tete"><h2>Ordres de réparation ouverts</h2><a href="ordres">Tout voir</a></div>
         <div class="table-wrap">
         <table>
             <thead><tr><th>N°</th><th>Véhicule</th><th>Client</th><th>Motif</th><th>Statut</th><th>Ouvert le</th></tr></thead>
             <tbody>
             <?php foreach ($ordres as $o): ?>
                 <tr>
-                    <td><a class="mono" href="ordre.php?id=<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td>
+                    <td><a class="mono" href="ordre/<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td>
                     <td><?= plaque($o['immatriculation'], $o['id_vehicule']) ?><span class="sous"><?= h($o['marque'] . ' ' . $o['nom_modele']) ?></span></td>
                     <td><?= h(nom_client($o, 'client_')) ?></td>
                     <td><?= h($o['motif']) ?></td>
@@ -61,7 +61,7 @@ require('entete.php');
     </div>
 
     <div class="carte">
-        <div class="c-tete"><h2>Stock à réapprovisionner</h2><?php if (peut('achats')): ?><a href="achats.php">Commander</a><?php endif; ?></div>
+        <div class="c-tete"><h2>Stock à réapprovisionner</h2><?php if (peut('achats')): ?><a href="achats">Commander</a><?php endif; ?></div>
         <table>
             <tbody>
             <?php foreach ($alertes as $p): ?>

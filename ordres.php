@@ -27,12 +27,12 @@ $ordres = toutes_lignes($conn, $sql, $params);
 $titre = 'Ordres de réparation';
 $page_active = 'ordres';
 $sur_titre = count($ordres) . ' ordre' . (count($ordres) > 1 ? 's' : '');
-$actions = peut('clients') ? '<a class="btn" href="ordre_ajouter.php">+ Ouvrir un ordre</a>' : '';
+$actions = peut('clients') ? '<a class="btn" href="ordre_ajouter">+ Ouvrir un ordre</a>' : '';
 require('entete.php');
 ?>
 <div class="filtres">
     <?php foreach ($filtres as $cle => $lib): ?>
-        <a href="?statut=<?= $cle ?>" class="<?= $f === $cle ? 'actif' : '' ?>"><?= $lib ?></a>
+        <a href="<?= page_courante() ?>?statut=<?= $cle ?>" class="<?= $f === $cle ? 'actif' : '' ?>"><?= $lib ?></a>
     <?php endforeach; ?>
 </div>
 <div class="carte">
@@ -49,7 +49,7 @@ require('entete.php');
         <tbody>
         <?php foreach ($ordres as $o): ?>
             <tr>
-                <td><a class="mono" href="ordre.php?id=<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td>
+                <td><a class="mono" href="ordre/<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td>
                 <td><?= plaque($o['immatriculation']) ?><span class="sous"><?= h($o['marque'] . ' ' . $o['nom_modele']) ?></span></td>
                 <td><?= h(nom_client($o, 'client_')) ?></td>
                 <td><?= h($o['motif']) ?></td>

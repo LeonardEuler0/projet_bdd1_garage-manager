@@ -3,11 +3,13 @@
 # la base tourne donc ici, à côté d'Apache.
 FROM php:8.2-apache
 
-# MariaDB (serveur, client inclus) et extension mysqli
+# MariaDB (serveur, client inclus), extension mysqli, mod_rewrite + .htaccess (adresses sans .php)
 RUN apt-get update \
  && apt-get install -y --no-install-recommends mariadb-server \
  && rm -rf /var/lib/apt/lists/* \
- && docker-php-ext-install mysqli
+ && docker-php-ext-install mysqli \
+ && a2enmod rewrite \
+ && sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
 
 # Paramètres lus par connexion.php (compte MariaDB local au conteneur, inaccessible de l'extérieur)
 ENV DB_HOST=127.0.0.1 \

@@ -17,7 +17,7 @@ if (est_post()) {
         mysqli_commit($conn);
     }, 'Client enregistré.');
     if (!$ok) mysqli_rollback($conn);
-    rediriger($ok ? 'client.php?id=' . $id : 'clients.php#ajout');
+    rediriger($ok ? 'client/' . $id : 'clients#ajout');
 }
 
 $q = trim($_GET['q'] ?? '');
@@ -79,7 +79,7 @@ require('entete.php');
         <tbody>
         <?php foreach ($clients as $c): ?>
             <tr>
-                <td><a href="client.php?id=<?= $c['id_client'] ?>"><b><?= h(nom_client($c)) ?></b></a><?php if ($c['adresse']): ?><span class="sous"><?= h($c['adresse']) ?></span><?php endif; ?></td>
+                <td><a href="client/<?= $c['id_client'] ?>"><b><?= h(nom_client($c)) ?></b></a><?php if ($c['adresse']): ?><span class="sous"><?= h($c['adresse']) ?></span><?php endif; ?></td>
                 <td><?= h(libelle($c['type_client'])) ?></td>
                 <td class="mono"><?= h($c['telephone']) ?></td>
                 <td class="montant"><?= $c['nb_vehicules'] ?></td>

@@ -10,7 +10,7 @@ if (est_post()) {
     } else {
         tenter(fn() => requete($conn, 'INSERT INTO fournisseur (nom, telephone, adresse, delai_moyen) VALUES (?, ?, ?, ?)', $valeurs), 'Fournisseur ajouté.');
     }
-    rediriger('fournisseurs.php');
+    rediriger('fournisseurs');
 }
 
 $fournisseurs = toutes_lignes($conn, "SELECT f.*, COUNT(DISTINCT a.id_achat) AS nb_achats,
@@ -38,7 +38,7 @@ require('entete.php');
                     <td class="montant"><?= $f['nb_achats'] ?></td>
                     <td class="montant"><?= fcfa($f['montant'], false) ?></td>
                     <td class="mono"><?= date_fr($f['dernier_achat']) ?></td>
-                    <td class="droite"><a href="?edit=<?= $f['id_fournisseur'] ?>">Modifier</a></td>
+                    <td class="droite"><a href="<?= page_courante() ?>?edit=<?= $f['id_fournisseur'] ?>">Modifier</a></td>
                 </tr>
             <?php endforeach; ?>
             </tbody>
@@ -53,7 +53,7 @@ require('entete.php');
             <div class="champ" style="margin-bottom:10px"><label>Téléphone *</label><input name="telephone" required maxlength="20" class="mono" value="<?= h($edit['telephone'] ?? '') ?>"></div>
             <div class="champ" style="margin-bottom:10px"><label>Adresse</label><input name="adresse" maxlength="200" value="<?= h($edit['adresse'] ?? '') ?>"></div>
             <div class="champ"><label>Délai moyen de livraison (jours)</label><input name="delai_moyen" type="number" min="0" class="mono" value="<?= h($edit['delai_moyen'] ?? '') ?>"></div>
-            <div class="form-actions"><button class="btn" type="submit">Enregistrer</button><?php if ($edit): ?><a class="btn sec" href="fournisseurs.php">Annuler</a><?php endif; ?></div>
+            <div class="form-actions"><button class="btn" type="submit">Enregistrer</button><?php if ($edit): ?><a class="btn sec" href="fournisseurs">Annuler</a><?php endif; ?></div>
         </form>
     </div>
 </section>

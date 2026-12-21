@@ -4,7 +4,7 @@ exiger_droit('achats');
 
 $id = (int)($_GET['id'] ?? 0);
 $a = une_ligne($conn, 'SELECT a.*, f.nom AS fournisseur, f.telephone, f.delai_moyen FROM achat a JOIN fournisseur f ON f.id_fournisseur = a.id_fournisseur WHERE a.id_achat = ?', [$id]);
-if (!$a) { flash('erreur', 'Achat introuvable.'); rediriger('achats.php'); }
+if (!$a) { flash('erreur', 'Achat introuvable.'); rediriger('achats'); }
 
 if (est_post()) {
     $action = $_POST['action'] ?? '';
@@ -33,7 +33,7 @@ if (est_post()) {
     } elseif ($action === 'annuler') {
         tenter(fn() => requete($conn, "UPDATE achat SET statut_achat = 'annule' WHERE id_achat = ?", [$id]), 'Commande annulée.');
     }
-    rediriger('achat.php?id=' . $id);
+    rediriger('achat/' . $id);
 }
 
 $lignes = toutes_lignes($conn, 'SELECT c.*, p.reference, p.designation, p.quantite_stock FROM contenir c JOIN piece p ON p.id_piece = c.id_piece WHERE c.id_achat = ? ORDER BY p.designation', [$id]);
@@ -47,7 +47,7 @@ foreach (toutes_lignes($conn, 'SELECT * FROM piece WHERE id_piece NOT IN (SELECT
 
 $titre = 'Achat AC-' . str_pad($id, 4, '0', STR_PAD_LEFT);
 $page_active = 'achats';
-$sur_titre = '<a href="achats.php">Achats</a> · ' . statut($a['statut_achat']);
+$sur_titre = '<a href="achats">Achats</a> · ' . statut($a['statut_achat']);
 $actions = '';
 if ($a['statut_achat'] === 'commande') $actions = '<form method="post" data-confirm="Annuler cette commande ?"><input type="hidden" name="action" value="annuler"><button class="btn danger">Annuler la commande</button></form>';
 require('entete.php');

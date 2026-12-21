@@ -81,8 +81,8 @@ require('entete.php');
         <tbody>
         <?php foreach ($impayes as $i): ?>
             <tr>
-                <td><a class="mono" href="facture.php?id=<?= $i['id_facture'] ?>"><?= h($i['numero_facture']) ?></a></td>
-                <td><a href="client.php?id=<?= $i['id_client'] ?>"><?= h(nom_client($i, 'client_')) ?></a></td>
+                <td><a class="mono" href="facture/<?= $i['id_facture'] ?>"><?= h($i['numero_facture']) ?></a></td>
+                <td><a href="client/<?= $i['id_client'] ?>"><?= h(nom_client($i, 'client_')) ?></a></td>
                 <td><?= plaque($i['immatriculation']) ?></td>
                 <td class="mono"><?= date_fr($i['date_emission']) ?></td>
                 <td class="montant"<?= $i['jours'] > 30 ? ' style="color:var(--orange-fonce)"' : '' ?>><?= $i['jours'] ?> j</td>

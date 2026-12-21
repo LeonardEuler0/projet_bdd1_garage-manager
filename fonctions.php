@@ -56,7 +56,7 @@ function statut($valeur) {
 
 function plaque($immat, $id_vehicule = null) {
     $p = '<span class="plaque">' . h($immat) . '</span>';
-    return $id_vehicule ? '<a href="vehicule.php?id=' . (int)$id_vehicule . '">' . $p . '</a>' : $p;
+    return $id_vehicule ? '<a href="vehicule/' . (int)$id_vehicule . '">' . $p . '</a>' : $p;
 }
 
 function fcfa($montant, $avec_unite = true) {
@@ -132,7 +132,27 @@ function afficher_flash() {
     unset($_SESSION['flash']);
 }
 
+// ---------------------------------------------------------------------
+// Adresses propres (sans .php) : voir .htaccess
+// base_url() : dossier de l'application, « / » sur Render, « /garage/ » sous XAMPP.
+// Toutes les pages déclarent <base href="base_url()">, donc les liens relatifs
+// (« ordres », « ordre/12 ») partent toujours de ce dossier.
+// ---------------------------------------------------------------------
+function base_url() {
+    $dossier = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
+    return $dossier . '/';
+}
+
+// Nom de la page courante sans .php (ex. « stock »), pour les liens de filtre
+function page_courante() {
+    return basename($_SERVER['SCRIPT_NAME'], '.php');
+}
+
+// Redirection vers une adresse relative au dossier de l'application (ex. 'ordre/12')
 function rediriger($url) {
+    if (!preg_match('#^(https?:)?/#', $url)) {
+        $url = base_url() . preg_replace('#^\./#', '', $url);
+    }
     header('Location: ' . $url);
     exit;
 }
@@ -168,11 +188,11 @@ function peut($droit) {
 // À appeler en haut de chaque page protégée
 function exiger_droit($droit = null) {
     if (!utilisateur()) {
-        rediriger('login.php');
+        rediriger('login');
     }
     if ($droit !== null && !peut($droit)) {
         flash('erreur', 'Accès refusé : cette page n\'est pas ouverte à votre fonction.');
-        rediriger('index.php');
+        rediriger('./');
     }
 }
 

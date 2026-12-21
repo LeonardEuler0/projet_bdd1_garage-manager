@@ -1,0 +1,37 @@
+# Garage Manager : adresses propres, sans .php
+#   /ordres          -> ordres.php
+#   /ordre/12        -> ordre.php?id=12
+#   /ordres?statut=x -> ordres.php?statut=x
+# Fonctionne à la racine (Render) comme dans un sous-dossier (XAMPP : /garage/).
+# Nécessite mod_rewrite et « AllowOverride All » (actifs par défaut sous XAMPP).
+
+Options -MultiViews
+DirectoryIndex index.php
+RewriteEngine On
+
+# 1. Anciennes adresses en .php -> adresses propres (redirection 301, pour les GET seulement)
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s(/[^?\s]*?)index\.php[\s?]
+RewriteRule ^ %1 [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s(/[^?\s]*?)([a-z_]+)\.php\?id=([0-9]+)&?(\S*)\s
+RewriteRule ^ %1%2/%3?%4 [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s(/[^?\s]*?)([a-z_]+)\.php\?(\S*)\s
+RewriteRule ^ %1%2?%3 [R=301,L,NE]
+
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s(/[^?\s]*?)([a-z_]+)\.php\s
+RewriteRule ^ %1%2 [R=301,L,NE]
+
+# 2. Adresses propres -> fichiers PHP (réécriture interne, invisible)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z_]+)/([0-9]+)/?$ $1.php?id=$2 [QSA,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([a-z_]+)/?$ $1.php [QSA,L]

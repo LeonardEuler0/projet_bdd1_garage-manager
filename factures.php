@@ -38,7 +38,7 @@ require('entete.php');
                 <td><?= h(nom_client($o, 'client_')) ?></td>
                 <td class="mono"><?= date_fr($o['date_cloture']) ?></td>
                 <td class="montant"><?= fcfa($o['montant_ht'], false) ?></td>
-                <td class="droite"><a class="btn petit" href="ordre.php?id=<?= $o['id_ordre'] ?>">Facturer</a></td>
+                <td class="droite"><a class="btn petit" href="ordre/<?= $o['id_ordre'] ?>">Facturer</a></td>
             </tr>
         <?php endforeach; ?>
         </tbody>
@@ -48,7 +48,7 @@ require('entete.php');
 
 <div class="filtres">
     <?php foreach ($filtres as $cle => $lib): ?>
-        <a href="?filtre=<?= $cle ?>" class="<?= $f === $cle ? 'actif' : '' ?>"><?= $lib ?></a>
+        <a href="<?= page_courante() ?>?filtre=<?= $cle ?>" class="<?= $f === $cle ? 'actif' : '' ?>"><?= $lib ?></a>
     <?php endforeach; ?>
 </div>
 <div class="carte">
@@ -58,11 +58,11 @@ require('entete.php');
         <tbody>
         <?php foreach ($factures as $fa): ?>
             <tr>
-                <td><a class="mono" href="facture.php?id=<?= $fa['id_facture'] ?>"><?= h($fa['numero_facture']) ?></a></td>
+                <td><a class="mono" href="facture/<?= $fa['id_facture'] ?>"><?= h($fa['numero_facture']) ?></a></td>
                 <td class="mono"><?= date_fr($fa['date_emission']) ?></td>
-                <td><a class="mono" href="ordre.php?id=<?= $fa['id_ordre'] ?>"><?= num_ordre($fa['id_ordre']) ?></a></td>
+                <td><a class="mono" href="ordre/<?= $fa['id_ordre'] ?>"><?= num_ordre($fa['id_ordre']) ?></a></td>
                 <td><?= plaque($fa['immatriculation'], $fa['id_vehicule']) ?></td>
-                <td><a href="client.php?id=<?= $fa['id_client'] ?>"><?= h(nom_client($fa, 'client_')) ?></a></td>
+                <td><a href="client/<?= $fa['id_client'] ?>"><?= h(nom_client($fa, 'client_')) ?></a></td>
                 <td class="montant"><?= fcfa($fa['montant_ttc'], false) ?></td>
                 <td class="montant"><?= fcfa($fa['montant_paye'], false) ?></td>
                 <td class="montant"><?= $fa['reste_a_payer'] > 0 ? '<b>' . fcfa($fa['reste_a_payer'], false) . '</b>' : '0' ?></td>

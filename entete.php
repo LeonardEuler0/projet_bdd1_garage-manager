@@ -24,24 +24,24 @@ function icone($cle) {
 }
 $menu = [
     'Atelier' => [
-        'index'     => ['Tableau de bord', 'index.php', null],
-        'ordres'    => ['Ordres de réparation', 'ordres.php', 'ordres'],
-        'clients'   => ['Clients', 'clients.php', 'clients'],
-        'vehicules' => ['Véhicules', 'vehicules.php', 'clients'],
+        'index'     => ['Tableau de bord', './', null],
+        'ordres'    => ['Ordres de réparation', 'ordres', 'ordres'],
+        'clients'   => ['Clients', 'clients', 'clients'],
+        'vehicules' => ['Véhicules', 'vehicules', 'clients'],
     ],
     'Caisse' => [
-        'factures'  => ['Factures', 'factures.php', 'facturation'],
-        'paiements' => ['Paiements', 'paiements.php', 'facturation'],
+        'factures'  => ['Factures', 'factures', 'facturation'],
+        'paiements' => ['Paiements', 'paiements', 'facturation'],
     ],
     'Magasin' => [
-        'stock'        => ['Pièces & stock', 'stock.php', 'stock'],
-        'achats'       => ['Achats', 'achats.php', 'achats'],
-        'fournisseurs' => ['Fournisseurs', 'fournisseurs.php', 'achats'],
+        'stock'        => ['Pièces & stock', 'stock', 'stock'],
+        'achats'       => ['Achats', 'achats', 'achats'],
+        'fournisseurs' => ['Fournisseurs', 'fournisseurs', 'achats'],
     ],
     'Gestion' => [
-        'catalogue'    => ['Prestations & modèles', 'catalogue.php', 'catalogue'],
-        'employes'     => ['Employés', 'employes.php', 'employes'],
-        'statistiques' => ['Statistiques', 'statistiques.php', 'statistiques'],
+        'catalogue'    => ['Prestations & modèles', 'catalogue', 'catalogue'],
+        'employes'     => ['Employés', 'employes', 'employes'],
+        'statistiques' => ['Statistiques', 'statistiques', 'statistiques'],
     ],
 ];
 ?>
@@ -49,6 +49,7 @@ $menu = [
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <base href="<?= h(base_url()) ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= h($titre) ?> · Garage Manager</title>
     <link rel="icon" href="img/favicon.ico" sizes="any">
@@ -62,7 +63,7 @@ $menu = [
 <body>
 <div class="app">
     <aside class="side">
-        <a href="index.php" class="logo logo-menu"><img src="img/logo_complet_sombre_transparent.png" alt="Garage Manager"></a>
+        <a href="./" class="logo logo-menu"><img src="img/logo_complet_sombre_transparent.png" alt="Garage Manager"></a>
         <nav>
             <?php foreach ($menu as $groupe => $liens):
                 $visibles = array_filter($liens, fn($l) => $l[2] === null || peut($l[2]));
@@ -77,12 +78,12 @@ $menu = [
         </nav>
         <div class="user">
             <span class="av"><?= h(mb_substr($u['prenom'], 0, 1) . mb_substr($u['nom'], 0, 1)) ?></span>
-            <div><b><?= h($u['prenom'] . ' ' . $u['nom']) ?></b><small><?= h(libelle($u['fonction'])) ?> · <a href="logout.php">Déconnexion</a></small></div>
+            <div><b><?= h($u['prenom'] . ' ' . $u['nom']) ?></b><small><?= h(libelle($u['fonction'])) ?> · <a href="logout">Déconnexion</a></small></div>
         </div>
     </aside>
     <main>
         <div class="barre-haut">
-            <form action="recherche.php" method="get" class="recherche-globale" role="search">
+            <form action="recherche" method="get" class="recherche-globale" role="search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
                 <input name="q" id="recherche-globale" value="<?= basename($_SERVER['SCRIPT_NAME']) === 'recherche.php' ? h($_GET['q'] ?? '') : '' ?>" placeholder="Plaque, client, n° d'ordre ou de facture…" autocomplete="off" aria-label="Recherche globale">
                 <kbd>/</kbd>

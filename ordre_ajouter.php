@@ -10,7 +10,7 @@ if (est_post()) {
             [champ('date_ouverture') ?? date('Y-m-d'), entier('km_entree'), champ('motif'), entier('id_vehicule'), (int)utilisateur()['id_employe']]);
         $id = mysqli_insert_id($conn);
     }, 'Ordre ouvert.');
-    rediriger($ok ? 'ordre.php?id=' . $id : 'ordre_ajouter.php?vehicule=' . (int)entier('id_vehicule'));
+    rediriger($ok ? 'ordre/' . $id : 'ordre_ajouter?vehicule=' . (int)entier('id_vehicule'));
 }
 
 $id_client = (int)($_GET['client'] ?? 0);
@@ -32,26 +32,26 @@ if (!$id_vehicule && count($vehicules) === 1) $id_vehicule = $vehicules[0]['id_v
 
 $titre = 'Ouvrir un ordre de réparation';
 $page_active = 'ordres';
-$sur_titre = '<a href="ordres.php">Ordres de réparation</a>';
+$sur_titre = '<a href="ordres">Ordres de réparation</a>';
 require('entete.php');
 ?>
 <div class="carte" style="max-width:760px">
     <?php if (!$vehicules): ?>
-        <p class="vide">Aucun véhicule. <a href="clients.php?ajout#ajout">Enregistrez d'abord le client et son véhicule.</a></p>
+        <p class="vide">Aucun véhicule. <a href="clients?ajout#ajout">Enregistrez d'abord le client et son véhicule.</a></p>
     <?php else: ?>
     <form method="post">
         <div class="form-grille">
             <div class="champ large">
                 <label for="id_vehicule">Véhicule *</label>
                 <select name="id_vehicule" id="id_vehicule" required data-km='<?= h(json_encode($km)) ?>'><?= options($liste, $id_vehicule, 'Choisir le véhicule') ?></select>
-                <span class="muted" style="font-size:12px">Le client de l'ordre est le propriétaire du véhicule. Véhicule absent ? <a href="clients.php">Ajoutez-le depuis la fiche du client.</a></span>
+                <span class="muted" style="font-size:12px">Le client de l'ordre est le propriétaire du véhicule. Véhicule absent ? <a href="clients">Ajoutez-le depuis la fiche du client.</a></span>
             </div>
             <div class="champ"><label>Date d'ouverture *</label><input type="date" name="date_ouverture" required value="<?= date('Y-m-d') ?>"></div>
             <div class="champ"><label for="km_entree">Kilométrage à l'entrée *</label><input type="number" name="km_entree" id="km_entree" min="0" required class="mono">
                 <span class="muted" style="font-size:12px" id="km_aide"></span></div>
             <div class="champ large"><label>Motif déclaré par le client *</label><textarea name="motif" rows="3" required maxlength="255"></textarea></div>
         </div>
-        <div class="form-actions"><button class="btn" type="submit">Ouvrir l'ordre</button><a class="btn sec" href="ordres.php">Annuler</a></div>
+        <div class="form-actions"><button class="btn" type="submit">Ouvrir l'ordre</button><a class="btn sec" href="ordres">Annuler</a></div>
     </form>
     <?php endif; ?>
 </div>

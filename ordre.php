@@ -4,7 +4,7 @@ exiger_droit('ordres');
 
 $id = (int)($_GET['id'] ?? 0);
 $o = une_ligne($conn, 'SELECT * FROM v_ordre WHERE id_ordre = ?', [$id]);
-if (!$o) { flash('erreur', 'Ordre introuvable.'); rediriger('ordres.php'); }
+if (!$o) { flash('erreur', 'Ordre introuvable.'); rediriger('ordres'); }
 
 // ---------------------------------------------------------------------
 // Actions : chaque écriture est contrôlée par les déclencheurs (R4 à R14)
@@ -69,7 +69,7 @@ if (est_post()) {
             }
             break;
     }
-    rediriger('ordre.php?id=' . $id);
+    rediriger('ordre/' . $id);
 }
 
 // ---------------------------------------------------------------------
@@ -106,9 +106,9 @@ foreach (toutes_lignes($conn, 'SELECT * FROM piece WHERE quantite_stock > 0 ORDE
 
 $titre = 'Ordre ' . num_ordre($id);
 $page_active = 'ordres';
-$sur_titre = '<a href="ordres.php">Ordres de réparation</a> · ' . statut($o['statut_ordre']);
+$sur_titre = '<a href="ordres">Ordres de réparation</a> · ' . statut($o['statut_ordre']);
 $actions = '';
-if ($facture) $actions .= '<a class="btn sec" href="facture.php?id=' . $facture['id_facture'] . '">Voir la facture</a>';
+if ($facture) $actions .= '<a class="btn sec" href="facture/' . $facture['id_facture'] . '">Voir la facture</a>';
 if ($modifiable && peut('clients')) $actions .= '<form method="post" data-confirm="Annuler cet ordre ? Les pièces seront remises en stock."><input type="hidden" name="action" value="annuler"><button class="btn danger">Annuler l\'ordre</button></form>';
 if ($o['statut_ordre'] === 'termine' && peut('travaux')) $actions .= '<form method="post"><input type="hidden" name="action" value="rouvrir"><button class="btn sec">Rouvrir</button></form>';
 if ($modifiable && peut('travaux')) $actions .= '<form method="post"><input type="hidden" name="action" value="terminer"><button class="btn">Terminer les travaux</button></form>';
@@ -222,7 +222,7 @@ require('entete.php');
             <div class="c-tete"><h2>Véhicule et client</h2></div>
             <dl class="fiche">
                 <dt>Véhicule</dt><dd><?= plaque($o['immatriculation'], peut('clients') ? $o['id_vehicule'] : null) ?><span class="sous"><?= h($o['marque'] . ' ' . $o['nom_modele']) ?></span></dd>
-                <dt>Client</dt><dd><?= peut('clients') ? '<a href="client.php?id=' . $o['id_client'] . '">' . h(nom_client($o, 'client_')) . '</a>' : h(nom_client($o, 'client_')) ?><span class="sous mono"><?= h($o['client_telephone']) ?></span></dd>
+                <dt>Client</dt><dd><?= peut('clients') ? '<a href="client/' . $o['id_client'] . '">' . h(nom_client($o, 'client_')) . '</a>' : h(nom_client($o, 'client_')) ?><span class="sous mono"><?= h($o['client_telephone']) ?></span></dd>
                 <dt>Kilométrage</dt><dd class="mono"><?= fcfa($o['km_entree'], false) ?> km</dd>
                 <dt>Motif</dt><dd><?= h($o['motif']) ?></dd>
                 <dt>Ouvert le</dt><dd class="mono"><?= date_fr($o['date_ouverture']) ?></dd>

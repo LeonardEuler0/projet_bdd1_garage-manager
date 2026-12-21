@@ -39,10 +39,10 @@ if ($q !== '') {
 // Un seul résultat : on ouvre directement la fiche
 $total = array_sum(array_map('count', $r));
 if ($total === 1) {
-    if ($r['vehicules']) rediriger('vehicule.php?id=' . $r['vehicules'][0]['id_vehicule']);
-    if ($r['clients'])   rediriger('client.php?id=' . $r['clients'][0]['id_client']);
-    if ($r['ordres'])    rediriger('ordre.php?id=' . $r['ordres'][0]['id_ordre']);
-    if ($r['factures'])  rediriger('facture.php?id=' . $r['factures'][0]['id_facture']);
+    if ($r['vehicules']) rediriger('vehicule/' . $r['vehicules'][0]['id_vehicule']);
+    if ($r['clients'])   rediriger('client/' . $r['clients'][0]['id_client']);
+    if ($r['ordres'])    rediriger('ordre/' . $r['ordres'][0]['id_ordre']);
+    if ($r['factures'])  rediriger('facture/' . $r['factures'][0]['id_facture']);
 }
 
 $titre = 'Recherche';
@@ -60,7 +60,7 @@ require('entete.php');
     <table><tbody>
     <?php foreach ($r['vehicules'] as $v): ?>
         <tr><td style="width:160px"><?= plaque($v['immatriculation'], $v['id_vehicule']) ?></td><td><?= h($v['marque'] . ' ' . $v['nom_modele']) ?></td>
-            <td><a href="client.php?id=<?= $v['id_client'] ?>"><?= h(nom_client($v)) ?></a></td></tr>
+            <td><a href="client/<?= $v['id_client'] ?>"><?= h(nom_client($v)) ?></a></td></tr>
     <?php endforeach; ?>
     </tbody></table>
 </div>
@@ -71,7 +71,7 @@ require('entete.php');
     <div class="c-tete"><h2>Clients</h2><span class="muted"><?= count($r['clients']) ?></span></div>
     <table><tbody>
     <?php foreach ($r['clients'] as $c): ?>
-        <tr><td><a href="client.php?id=<?= $c['id_client'] ?>"><b><?= h(nom_client($c)) ?></b></a></td><td><?= h(libelle($c['type_client'])) ?></td><td class="mono"><?= h($c['telephone']) ?></td></tr>
+        <tr><td><a href="client/<?= $c['id_client'] ?>"><b><?= h(nom_client($c)) ?></b></a></td><td><?= h(libelle($c['type_client'])) ?></td><td class="mono"><?= h($c['telephone']) ?></td></tr>
     <?php endforeach; ?>
     </tbody></table>
 </div>
@@ -82,7 +82,7 @@ require('entete.php');
     <div class="c-tete"><h2>Ordres de réparation</h2><span class="muted"><?= count($r['ordres']) ?></span></div>
     <table><tbody>
     <?php foreach ($r['ordres'] as $o): ?>
-        <tr><td style="width:100px"><a class="mono" href="ordre.php?id=<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td><td><?= plaque($o['immatriculation']) ?></td>
+        <tr><td style="width:100px"><a class="mono" href="ordre/<?= $o['id_ordre'] ?>"><?= num_ordre($o['id_ordre']) ?></a></td><td><?= plaque($o['immatriculation']) ?></td>
             <td><?= h(nom_client($o, 'client_')) ?></td><td><?= h($o['motif']) ?></td><td><?= statut($o['statut_ordre']) ?></td><td class="mono"><?= date_fr($o['date_ouverture']) ?></td></tr>
     <?php endforeach; ?>
     </tbody></table>
@@ -94,7 +94,7 @@ require('entete.php');
     <div class="c-tete"><h2>Factures</h2><span class="muted"><?= count($r['factures']) ?></span></div>
     <table><tbody>
     <?php foreach ($r['factures'] as $f): ?>
-        <tr><td><a class="mono" href="facture.php?id=<?= $f['id_facture'] ?>"><?= h($f['numero_facture']) ?></a></td><td class="mono"><?= date_fr($f['date_emission']) ?></td>
+        <tr><td><a class="mono" href="facture/<?= $f['id_facture'] ?>"><?= h($f['numero_facture']) ?></a></td><td class="mono"><?= date_fr($f['date_emission']) ?></td>
             <td><?= h(nom_client($f, 'client_')) ?></td><td class="montant"><?= fcfa($f['montant_ttc'], false) ?></td>
             <td><?= $f['reste_a_payer'] > 0 ? '<span class="statut s-alerte">À encaisser</span>' : '<span class="statut s-ok">Soldée</span>' ?></td></tr>
     <?php endforeach; ?>

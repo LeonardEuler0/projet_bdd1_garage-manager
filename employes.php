@@ -22,7 +22,7 @@ if (est_post()) {
         tenter(fn() => requete($conn, 'UPDATE employe SET login = ?, mot_de_passe_hash = ? WHERE id_employe = ?',
             [champ('login'), password_hash($_POST['mot_de_passe'] ?? '', PASSWORD_DEFAULT), $id]), 'Compte mis à jour.');
     }
-    rediriger('employes.php');
+    rediriger('employes');
 }
 
 $employes = toutes_lignes($conn, "SELECT e.*, (SELECT COUNT(*) FROM ordre_reparation o WHERE o.id_employe = e.id_employe) AS nb_ouverts,
@@ -51,7 +51,7 @@ require('entete.php');
                     <td><?= $e['login'] ? '<span class="mono">' . h($e['login']) . '</span>' : '<span class="muted">aucun</span>' ?></td>
                     <td><?= $e['actif'] ? '<span class="statut s-ok">Actif</span>' : '<span class="statut">Inactif</span>' ?></td>
                     <td class="droite nowrap">
-                        <a href="?edit=<?= $e['id_employe'] ?>">Modifier</a>
+                        <a href="<?= page_courante() ?>?edit=<?= $e['id_employe'] ?>">Modifier</a>
                         <?php if ($e['id_employe'] != utilisateur()['id_employe']): ?>
                         <form method="post" style="display:inline" data-confirm="Changer le statut de cet employé ?"><input type="hidden" name="action" value="actif"><input type="hidden" name="id_employe" value="<?= $e['id_employe'] ?>"><button class="lien-btn" style="margin-left:8px"><?= $e['actif'] ? 'Désactiver' : 'Réactiver' ?></button></form>
                         <?php endif; ?>
@@ -66,7 +66,7 @@ require('entete.php');
     <div>
     <?php if ($edit): ?>
         <div class="carte">
-            <div class="c-tete"><h2>Modifier <?= h($edit['prenom'] . ' ' . $edit['nom']) ?></h2><a href="employes.php">Fermer</a></div>
+            <div class="c-tete"><h2>Modifier <?= h($edit['prenom'] . ' ' . $edit['nom']) ?></h2><a href="employes">Fermer</a></div>
             <form method="post">
                 <input type="hidden" name="action" value="modifier"><input type="hidden" name="id_employe" value="<?= $edit['id_employe'] ?>">
                 <div class="champ" style="margin-bottom:10px"><label>Prénom *</label><input name="prenom" required maxlength="100" value="<?= h($edit['prenom']) ?>"></div>

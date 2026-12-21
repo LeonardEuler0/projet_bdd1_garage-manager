@@ -14,7 +14,7 @@ if (est_post()) {
         mysqli_commit($conn);
     }, 'Commande créée. Ajoutez d\'autres pièces si besoin.');
     if (!$ok) mysqli_rollback($conn);
-    rediriger($ok ? 'achat.php?id=' . $id : 'achats.php');
+    rediriger($ok ? 'achat/' . $id : 'achats');
 }
 
 $achats = toutes_lignes($conn, 'SELECT a.*, f.nom AS fournisseur, COUNT(c.id_piece) AS nb_lignes,
@@ -59,7 +59,7 @@ require('entete.php');
         <tbody>
         <?php foreach ($achats as $a): ?>
             <tr>
-                <td><a class="mono" href="achat.php?id=<?= $a['id_achat'] ?>">AC-<?= str_pad($a['id_achat'], 4, '0', STR_PAD_LEFT) ?></a></td>
+                <td><a class="mono" href="achat/<?= $a['id_achat'] ?>">AC-<?= str_pad($a['id_achat'], 4, '0', STR_PAD_LEFT) ?></a></td>
                 <td><?= h($a['fournisseur']) ?></td>
                 <td class="mono"><?= date_fr($a['date_commande']) ?></td>
                 <td class="mono"><?= date_fr($a['date_reception']) ?></td>

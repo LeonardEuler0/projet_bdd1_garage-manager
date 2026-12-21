@@ -13,7 +13,7 @@ if (est_post() && peut('stock_modif')) {
         tenter(fn() => requete($conn, 'INSERT INTO piece (reference, designation, categorie_piece, etat, prix_vente, seuil_alerte, quantite_stock) VALUES (?, ?, ?, ?, ?, ?, ?)',
             array_merge($valeurs, [entier('quantite_stock') ?? 0])), 'Pièce ajoutée au catalogue.');
     }
-    rediriger('stock.php');
+    rediriger('stock');
 }
 
 $filtre = $_GET['filtre'] ?? 'toutes';
@@ -33,7 +33,7 @@ $edit = isset($_GET['edit']) ? une_ligne($conn, 'SELECT * FROM piece WHERE id_pi
 $titre = 'Pièces & stock';
 $page_active = 'stock';
 $sur_titre = une_valeur($conn, 'SELECT COUNT(*) FROM piece') . ' références';
-$actions = peut('achats') ? '<a class="btn sec" href="achats.php">Commander</a>' : '';
+$actions = peut('achats') ? '<a class="btn sec" href="achats">Commander</a>' : '';
 require('entete.php');
 ?>
 <section class="kpis">
@@ -56,16 +56,16 @@ require('entete.php');
                 <div class="champ"><label>Seuil d'alerte</label><input name="seuil_alerte" type="number" min="0" class="mono" value="<?= h($edit['seuil_alerte'] ?? 0) ?>"></div>
                 <?php if (!$edit): ?><div class="champ"><label>Stock initial</label><input name="quantite_stock" type="number" min="0" value="0" class="mono"></div><?php endif; ?>
             </div>
-            <div class="form-actions"><button class="btn" type="submit">Enregistrer</button><?php if ($edit): ?><a class="btn sec" href="stock.php">Annuler</a><?php endif; ?></div>
+            <div class="form-actions"><button class="btn" type="submit">Enregistrer</button><?php if ($edit): ?><a class="btn sec" href="stock">Annuler</a><?php endif; ?></div>
         </form>
     </details>
 </div>
 <?php endif; ?>
 
 <div class="filtres">
-    <a href="?filtre=toutes" class="<?= $filtre === 'toutes' ? 'actif' : '' ?>">Toutes</a>
-    <a href="?filtre=alertes" class="<?= $filtre === 'alertes' ? 'actif' : '' ?>">Sous le seuil</a>
-    <?php foreach (CATEGORIES_PIECE as $c): ?><a href="?filtre=<?= $c ?>" class="<?= $filtre === $c ? 'actif' : '' ?>"><?= h(libelle($c)) ?></a><?php endforeach; ?>
+    <a href="<?= page_courante() ?>?filtre=toutes" class="<?= $filtre === 'toutes' ? 'actif' : '' ?>">Toutes</a>
+    <a href="<?= page_courante() ?>?filtre=alertes" class="<?= $filtre === 'alertes' ? 'actif' : '' ?>">Sous le seuil</a>
+    <?php foreach (CATEGORIES_PIECE as $c): ?><a href="<?= page_courante() ?>?filtre=<?= $c ?>" class="<?= $filtre === $c ? 'actif' : '' ?>"><?= h(libelle($c)) ?></a><?php endforeach; ?>
 </div>
 <div class="carte">
     <div class="c-tete">
@@ -90,7 +90,7 @@ require('entete.php');
                 <td class="montant"><?= fcfa($p['prix_vente'], false) ?></td>
                 <td class="nowrap"><span class="niveau<?= $bas ? ' bas' : '' ?>"><i style="width:<?= round($pct) ?>%"></i></span><b class="mono"<?= $bas ? ' style="color:var(--orange-fonce)"' : '' ?>><?= $p['quantite_stock'] ?></b></td>
                 <td class="montant"><?= $p['seuil_alerte'] ?></td>
-                <?php if (peut('stock_modif')): ?><td class="droite"><a href="?edit=<?= $p['id_piece'] ?>#form">Modifier</a></td><?php endif; ?>
+                <?php if (peut('stock_modif')): ?><td class="droite"><a href="<?= page_courante() ?>?edit=<?= $p['id_piece'] ?>#form">Modifier</a></td><?php endif; ?>
             </tr>
         <?php endforeach; ?>
         <?php if (!$pieces): ?><tr><td colspan="8" class="vide">Aucune pièce.</td></tr><?php endif; ?>
