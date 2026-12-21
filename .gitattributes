@@ -1,0 +1,4 @@
+# Scripts shell toujours en fins de ligne Unix (sinon le conteneur ne démarre pas)
+*.sh text eol=lf
+*.cnf text eol=lf
+Dockerfile text eol=lf
